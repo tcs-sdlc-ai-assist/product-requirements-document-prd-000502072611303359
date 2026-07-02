@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * PPEM Design Tokens
+ * House style: design-minimalist
+ * Register: trustworthy-precise (compliance/regulatory)
+ * Accent: deep teal/cyan — OKLCH h≈185, NOT default blue/indigo
+ * Neutral: OKLCH-even lightness, whisper of cool bias from teal
+ * All values are space-separated RGB channels for Tailwind alpha-value compatibility.
+ */
+
+@layer base {
+  /* ── Light theme (default) ── */
+  :root {
+    /* Semantic role tokens */
+    --color-background: 255 255 255;
+    --color-surface: 255 255 255;
+    --color-surface-raised: 248 250 250;
+    --color-foreground: 17 24 28;
+    --color-muted: 107 113 115;
+    --color-border: 227 230 231;
+    --color-ring: 21 153 163;
+    --color-accent: 14 127 138;
+
+    /* Primary scale — deep teal, OKLCH h≈185, chroma eased at extremes */
+    --color-primary-50: 240 250 251;
+    --color-primary-100: 213 242 244;
+    --color-primary-200: 173 228 233;
+    --color-primary-300: 115 205 214;
+    --color-primary-400: 58 179 191;
+    --color-primary-500: 21 153 163;
+    --color-primary-600: 14 127 138;
+    --color-primary-700: 15 102 112;
+    --color-primary-800: 17 79 87;
+    --color-primary-900: 18 59 66;
+    --color-primary-950: 10 37 41;
+
+    /* Secondary scale — muted neutral (not a second brand hue) */
+    --color-secondary-50: 248 250 250;
+    --color-secondary-100: 241 243 244;
+    --color-secondary-200: 227 230 231;
+    --color-secondary-300: 205 209 210;
+    --color-secondary-400: 156 161 163;
+    --color-secondary-500: 107 113 115;
+    --color-secondary-600: 77 82 84;
+    --color-secondary-700: 57 62 64;
+    --color-secondary-800: 38 42 43;
+    --color-secondary-900: 24 27 28;
+    --color-secondary-950: 12 14 15;
+
+    /* Neutral scale — OKLCH-even, whisper of cool bias */
+    --color-neutral-50: 248 250 250;
+    --color-neutral-100: 241 243 244;
+    --color-neutral-200: 227 230 231;
+    --color-neutral-300: 205 209 210;
+    --color-neutral-400: 156 161 163;
+    --color-neutral-500: 107 113 115;
+    --color-neutral-600: 77 82 84;
+    --color-neutral-700: 57 62 64;
+    --color-neutral-800: 38 42 43;
+    --color-neutral-900: 24 27 28;
+    --color-neutral-950: 12 14 15;
+
+    /* Semantic status — desaturated, quiet */
+    --color-success: 61 139 110;
+    --color-success-bg: 236 247 242;
+    --color-warning: 181 134 10;
+    --color-warning-bg: 254 249 236;
+    --color-error: 196 83 74;
+    --color-error-bg: 253 240 239;
+    --color-info: 74 138 181;
+    --color-info-bg: 238 245 250;
+  }
+
+  /* ── Dark theme — true neutral dark, not tinted ── */
+  .dark {
+    --color-background: 10 10 10;
+    --color-surface: 20 20 20;
+    --color-surface-raised: 30 30 30;
+    --color-foreground: 245 245 245;
+    --color-muted: 163 163 163;
+    --color-border: 38 38 38;
+    --color-ring: 58 179 191;
+    --color-accent: 58 179 191;
+
+    /* Primary scale — lighter in dark mode for readability */
+    --color-primary-50: 10 37 41;
+    --color-primary-100: 18 59 66;
+    --color-primary-200: 17 79 87;
+    --color-primary-300: 15 102 112;
+    --color-primary-400: 14 127 138;
+    --color-primary-500: 21 153 163;
+    --color-primary-600: 58 179 191;
+    --color-primary-700: 115 205 214;
+    --color-primary-800: 173 228 233;
+    --color-primary-900: 213 242 244;
+    --color-primary-950: 240 250 251;
+
+    /* Secondary scale — inverted for dark */
+    --color-secondary-50: 12 14 15;
+    --color-secondary-100: 24 27 28;
+    --color-secondary-200: 38 42 43;
+    --color-secondary-300: 57 62 64;
+    --color-secondary-400: 77 82 84;
+    --color-secondary-500: 107 113 115;
+    --color-secondary-600: 156 161 163;
+    --color-secondary-700: 205 209 210;
+    --color-secondary-800: 227 230 231;
+    --color-secondary-900: 241 243 244;
+    --color-secondary-950: 248 250 250;
+
+    /* Neutral scale — inverted for dark */
+    --color-neutral-50: 12 14 15;
+    --color-neutral-100: 24 27 28;
+    --color-neutral-200: 38 42 43;
+    --color-neutral-300: 57 62 64;
+    --color-neutral-400: 77 82 84;
+    --color-neutral-500: 107 113 115;
+    --color-neutral-600: 156 161 163;
+    --color-neutral-700: 205 209 210;
+    --color-neutral-800: 227 230 231;
+    --color-neutral-900: 241 243 244;
+    --color-neutral-950: 248 250 250;
+
+    /* Semantic status — slightly brighter for dark backgrounds */
+    --color-success: 82 168 136;
+    --color-success-bg: 18 40 32;
+    --color-warning: 212 168 42;
+    --color-warning-bg: 42 36 14;
+    --color-error: 220 113 104;
+    --color-error-bg: 48 24 22;
+    --color-info: 104 168 212;
+    --color-info-bg: 20 34 46;
+  }
+
+  /* ── Base typography & element styles ── */
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings — modular scale, weight-driven hierarchy */
+  h1 {
+    @apply text-4xl font-semibold tracking-tight text-foreground;
+  }
+
+  h2 {
+    @apply text-3xl font-semibold tracking-tight text-foreground;
+  }
+
+  h3 {
+    @apply text-2xl font-medium text-foreground;
+  }
+
+  h4 {
+    @apply text-xl font-medium text-foreground;
+  }
+
+  /* Links */
+  a {
+    @apply text-primary-600 hover:text-primary-700 transition-colors duration-fast;
+  }
+
+  .dark a {
+    @apply text-primary-400 hover:text-primary-300;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+
+  .dark ::selection {
+    @apply bg-primary-900 text-primary-100;
+  }
+
+  /* Form elements — hairline border, clean focus ring */
+  input,
+  select,
+  textarea {
+    @apply rounded border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted transition-colors duration-fast;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply outline-none ring-2 ring-ring ring-offset-1 ring-offset-background border-primary-400;
+  }
+
+  /* Tabular numerics for aligned figures */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── Button variants (lookup-map pattern in components; base styles here) ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2 text-sm font-medium transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border text-foreground hover:bg-surface-raised active:bg-neutral-100;
+  }
+
+  .btn-ghost {
+    @apply btn text-foreground hover:bg-surface-raised active:bg-neutral-100;
+  }
+
+  .btn-danger {
+    @apply btn bg-error text-white hover:bg-error/90;
+  }
+
+  /* ── Card — hairline border, no shadow, generous padding ── */
+  .card {
+    @apply rounded-md border border-border bg-surface p-6;
+  }
+
+  /* ── Alert variants ── */
+  .alert {
+    @apply rounded border px-4 py-3 text-sm;
+  }
+
+  .alert-success {
+    @apply alert border-success/30 bg-success-bg text-success;
+  }
+
+  .alert-warning {
+    @apply alert border-warning/30 bg-warning-bg text-warning;
+  }
+
+  .alert-error {
+    @apply alert border-error/30 bg-error-bg text-error;
+  }
+
+  .alert-info {
+    @apply alert border-info/30 bg-info-bg text-info;
+  }
+}
